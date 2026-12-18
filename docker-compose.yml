@@ -1,0 +1,27 @@
+# AACRS dev Postgres — bring it up with:  docker compose up -d
+# (dev-up.sh / dev-test.sh expect it on host port 5433, user aacrs/aacrs_dev_pw)
+#
+# Survives reboots: `docker compose up -d` again, or set restart policy:
+#   docker update --restart unless-stopped aacrs-pg
+services:
+  pg:
+    image: postgres:16-alpine
+    container_name: aacrs-pg
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      POSTGRES_DB: aacrs
+      POSTGRES_USER: aacrs
+      POSTGRES_PASSWORD: aacrs_dev_pw
+    ports:
+      - "5433:5432"
+    volumes:
+      - aacrs_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aacrs -d aacrs"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  aacrs_pg_data:

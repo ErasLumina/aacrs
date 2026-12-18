@@ -1,0 +1,43 @@
+# PHP
+*.php~
+*.php.swp
+.phpunit.result.cache
+
+# Environment / local config (never commit real credentials)
+.env
+.env.*
+*.local.php
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Build / vendor (if any)
+vendor/
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# Python scratch (from the old tooling)
+__pycache__/
+*.pyc
+
+# Local-only reference material — never committed on any branch.
+#   Guides/  — legacy-system screen captures, slide decks, MS-Access DBs
+#              (may hold real historical data; also large binaries)
+#   Report/  — local report templates
+#   legacy/  — the old PHP/MySQL system (reference only; PII already redacted
+#              but kept off the public repo entirely)
+Guides/
+Report/
+legacy/
+
+# Note: the legacy UI reference (ui-reference.md, ui-batches.txt,
+# ui-screens-small/) lives in Guides/ — already covered by the Guides/ rule
+# above. It contains historical case/agent/patient data and must never be
+# committed.
